@@ -14,8 +14,8 @@ function App() {
     }
 
     function deleteNote(id) {
-        setNotes(prevItems => {
-            return prevItems.filter((item, index) => index !== id);
+        setNotes(prevNotes => {
+            return prevNotes.filter((noteItem, index) => index !== id);
         })
     }
 
@@ -24,7 +24,13 @@ function App() {
       <Header />
       <CreateArea onAdd={addNote}/>
         {notes.map((note, index) => (
-            <Note key={index} id={index} title={note.title} content={note.content} onClick={deleteNote}/>
+            <Note
+                key={index}
+                id={index}
+                title={note.title}
+                content={note.content}
+                onDelete={deleteNote}
+            />
         ))}
       <Footer />
     </div>
